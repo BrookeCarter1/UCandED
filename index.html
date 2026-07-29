@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Urgent Care &amp; ED Coverage Guide</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7fa; color: #1a2b3c; line-height: 1.55; min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #003e73 0%, #0a5ca8 100%);
+    color: #fff; padding: 34px 24px 30px; box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+  }
+  .header-inner { max-width: 860px; margin: 0 auto; }
+  header h1 { font-size: 1.75rem; font-weight: 700; letter-spacing: 0.3px; }
+  header p { margin-top: 6px; opacity: 0.9; font-size: 0.95rem; }
+
+  main { max-width: 860px; margin: 0 auto; padding: 30px 24px 60px; }
+
+  .section-title {
+    font-size: 1.3rem; font-weight: 700; color: #003e73;
+    margin: 30px 0 14px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-title:first-child { margin-top: 0; }
+
+  .card { background: #fff; border: 1px solid #e8eef4; border-radius: 14px; padding: 20px 22px; margin-bottom: 12px; }
+  .card p { font-size: 0.95rem; color: #33465a; margin-bottom: 10px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: #1a2b3c; }
+
+  .eligible {
+    background: #eef7f1; border: 1px solid #cbe6d5; border-radius: 10px; padding: 14px 16px; margin: 4px 0 12px;
+  }
+  .eligible .eh { font-weight: 700; color: #22543d; margin-bottom: 6px; font-size: 0.92rem; }
+  .eligible ul { list-style: none; }
+  .eligible li { position: relative; padding: 4px 0 4px 26px; font-size: 0.92rem; color: #2c5340; }
+  .eligible li::before { content: "✔"; position: absolute; left: 4px; top: 4px; color: #2f855a; font-weight: 700; }
+
+  .keypoint {
+    background: #eef3fb; border: 1px solid #cddef2; border-left: 4px solid #0a5ca8;
+    border-radius: 10px; padding: 14px 18px; margin: 12px 0; font-size: 0.95rem; color: #1f3a5c;
+  }
+  .keypoint strong { color: #003e73; }
+
+  .tbl-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid #dfe7ef; margin: 8px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 420px; }
+  table th { background: #0a5ca8; color: #fff; text-align: left; padding: 10px 14px; font-size: 0.86rem; }
+  table td { padding: 11px 14px; border-top: 1px solid #eaeff4; vertical-align: top; color: #33465a; }
+  table tr:nth-child(even) td { background: #f7fafd; }
+  table td.pg { font-weight: 700; color: #003e73; white-space: nowrap; }
+  .amt { font-weight: 700; color: #003e73; }
+  .free { color: #2f855a; font-weight: 700; }
+
+  /* emergency call-out */
+  .emergency {
+    background: linear-gradient(135deg, #c53030, #9b2020); color: #fff;
+    border-radius: 14px; padding: 20px 24px; margin: 8px 0 14px;
+    display: flex; gap: 16px; align-items: flex-start;
+  }
+  .emergency .ico { font-size: 2rem; line-height: 1; }
+  .emergency h4 { font-size: 1.15rem; margin-bottom: 4px; }
+  .emergency p { font-size: 0.95rem; opacity: 0.95; }
+
+  .phonebox {
+    background: #fff8e6; border: 1px solid #f2e2b0; border-left: 4px solid #e0a800;
+    border-radius: 12px; padding: 16px 20px; margin: 12px 0;
+  }
+  .phonebox .ph { font-weight: 700; color: #7a5c00; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .phonebox p { font-size: 0.93rem; color: #5c4a12; margin-bottom: 6px; }
+  .phonebox .num {
+    display: inline-block; background: #fff; border: 1px solid #e0c46a; color: #7a5c00;
+    padding: 4px 14px; border-radius: 8px; font-size: 1.05rem; font-weight: 800; margin-top: 4px;
+  }
+  .phonebox .window {
+    display: inline-block; background: #7a5c00; color: #fff; padding: 3px 12px; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 700; margin-left: 8px;
+  }
+
+  .conditions { list-style: none; margin-top: 6px; }
+  .conditions li {
+    position: relative; padding: 8px 0 8px 28px; font-size: 0.93rem; color: #33465a; border-bottom: 1px solid #eef1f4;
+  }
+  .conditions li:last-child { border-bottom: none; }
+  .conditions li::before { content: "→"; position: absolute; left: 4px; top: 8px; color: #0a5ca8; font-weight: 700; }
+
+  /* comparison */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 8px; }
+  .comp {
+    background: #fff; border: 1px solid #e8eef4; border-radius: 14px; padding: 16px 18px; border-top: 4px solid #0a5ca8;
+  }
+  .comp.ed { border-top-color: #c53030; }
+  .comp h4 { display: flex; align-items: center; gap: 8px; font-size: 1.02rem; color: #003e73; margin-bottom: 8px; }
+  .comp.ed h4 { color: #c53030; }
+  .comp p { font-size: 0.88rem; color: #33465a; }
+
+  footer { text-align: center; color: #9aa9b7; font-size: 0.8rem; padding: 20px; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.4rem; }
+    .compare { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Urgent Care &amp; ED Coverage</h1>
+      <p>When to use each, eligibility, and notification rules.</p>
+    </div>
+  </header>
+
+  <main>
+    <div class="compare">
+      <div class="comp">
+        <h4>🚑 Urgent Care</h4>
+        <p>Minor illnesses &amp; injuries that are <strong>not</strong> life-threatening. VA facility or in-network community location.</p>
+      </div>
+      <div class="comp ed">
+        <h4>🏥 Emergency Department</h4>
+        <p>Medical or mental health <strong>emergencies</strong>. Call 911 or go to the nearest ED — don't wait for VA authorization.</p>
+      </div>
+    </div>
+
+    <div class="section-title">🚑 Urgent Care</div>
+    <div class="card">
+      <p>Eligible Veterans may use VA urgent care at a VA facility or an <strong>in-network community urgent care location</strong> for minor, non-life-threatening illnesses and injuries.</p>
+      <div class="eligible">
+        <div class="eh">Eligibility:</div>
+        <ul>
+          <li>Enrolled in VA health care</li>
+          <li>Generally, received care from VA or an approved in-network provider within the previous <strong>24 months</strong></li>
+        </ul>
+      </div>
+
+      <div class="keypoint">
+        <strong>Three visits is not a coverage limit — it's a copay threshold.</strong> There is <strong>no limit</strong> on the number of urgent care visits in a calendar year, and the count resets each January.
+      </div>
+
+      <p style="font-weight:700;color:#003e73;">2026 urgent care copays</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Priority group</th><th>First 3 visits / year</th><th>Additional visits</th></tr></thead>
+          <tbody>
+            <tr><td class="pg">1–5</td><td><span class="free">No copay</span></td><td class="amt">$30 each</td></tr>
+            <tr><td class="pg">6</td><td><strong>Qualifying special authority:</strong> <span class="free">No copay</span><br><strong>Otherwise:</strong> $30 per visit</td><td class="amt">$30 each</td></tr>
+            <tr><td class="pg">7–8</td><td class="amt">$30 per visit</td><td class="amt">$30 each</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Some Veterans may qualify for additional copay exemptions.</p>
+    </div>
+
+    <div class="section-title">🏥 Emergency Department Care</div>
+
+    <div class="emergency">
+      <span class="ico">🚨</span>
+      <div>
+        <h4>In an emergency, don't wait for authorization</h4>
+        <p>During a medical or mental health emergency, call <strong>911</strong> or go to the nearest emergency department immediately.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <p>There is <strong>no fixed calendar-year limit</strong> on covered emergency department visits.</p>
+
+      <div class="phonebox">
+        <div class="ph">📞 Notify VA within 72 hours</div>
+        <p>For care at a <strong>community</strong> emergency department, VA should be notified within <strong>72 hours</strong> of when emergency treatment begins. The ED, the Veteran, or someone acting on their behalf can report the visit:</p>
+        <span class="num">844-724-7842</span> <span class="window">Within 72 hours</span>
+      </div>
+
+      <p style="font-weight:700;color:#003e73;">Important conditions on VA payment:</p>
+      <ul class="conditions">
+        <li>Payment is <strong>not automatic</strong> — it depends on the Veteran's eligibility and the circumstances of the emergency.</li>
+        <li>Care must be provided by an <strong>actual emergency department</strong> — not an urgent care center.</li>
+        <li>VA may coordinate <strong>transfer</strong> once the Veteran is medically stable.</li>
+        <li><strong>Late notification</strong> doesn't always mean automatic denial, but it may change how the claim is reviewed.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>Urgent Care &amp; ED Coverage · For internal VA use · Verify current details on va.gov</footer>
+</body>
+</html>
